@@ -17,7 +17,7 @@ function Filter() {
     bedroom: params.get("bedroom") || "",
   });
 
-  const handleChange = (e) => {
+  const handleChange = (e) => { 
     const { name, value } = e.target;
     setQuery((prev) => ({ ...prev, [name]: value }));
   };

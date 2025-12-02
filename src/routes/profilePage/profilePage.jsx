@@ -141,14 +141,13 @@ function ProfilePage() {
           {loading ? (
             <div>Loading your posts...</div>
           ) : (
-            activeTab === 'posts' && <List data={listData} />
+activeTab === 'posts' && <List data={Array.isArray(listData) ? listData : []} />
           )}
           {activeTab === 'payments' && <PaymentHistory />}
           <div className="title">
             {/* <h1>Saved List</h1> */}
           </div>
-          <List data={[]} />
-        </div>
+<List data={Array.isArray(savedListData) ? savedListData : []} />        </div>
       </div>
       <div className="chatContainer">
         <div className="wrapper">

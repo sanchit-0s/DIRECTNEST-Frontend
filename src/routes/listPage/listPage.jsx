@@ -26,8 +26,8 @@ function ListPage() {
         console.log("List page: Fetching ALL posts from database...");
         const data = await getAllPosts();
         const postsArray = Array.isArray(data) ? data : data.posts || [];
-        console.log("List page: Fetched all posts count:", data.length);
-        console.log("List page: Posts data:", data);
+        console.log("List page: Fetched all posts count:", postsArray.length);
+        console.log("List page: Posts data:", postsArray);
         setPosts(postsArray);
       } catch (error) {
         console.error("List page: Error fetching posts:", error);

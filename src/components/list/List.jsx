@@ -1,14 +1,14 @@
 import "./list.scss";
-import Card from "../card/Card"
+import Card from "../card/Card";
 
-function List({data}){
+function List({ data }) {
   return (
     <div className="list">
-      {data.map(item=>(
-        <Card key={item.id || item._id} item={item}/>
+      {Array.isArray(data) && data.map(item => (
+        <Card key={item.id || item._id} item={item} />
       ))}
     </div>
-  )
+  );
 }
 
-export default List
+export default List;

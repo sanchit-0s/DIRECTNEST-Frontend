@@ -25,11 +25,13 @@ function ListPage() {
       try {
         console.log("List page: Fetching ALL posts from database...");
         const data = await getAllPosts();
+        const postsArray = Array.isArray(data) ? data : data.posts || [];
         console.log("List page: Fetched all posts count:", data.length);
         console.log("List page: Posts data:", data);
-        setPosts(data);
+        setPosts(postsArray);
       } catch (error) {
         console.error("List page: Error fetching posts:", error);
+        setPosts([]); 
       } finally {
         setLoading(false);
       }
@@ -52,12 +54,16 @@ function ListPage() {
   // Convert posts to format expected by Map component
   const mapItems = filteredData.map(post => ({
     id: post._id,
-    latitude: post.latitude,
-    longitude: post.longitude,
-    title: post.title,
-    img: post.images.length > 0 ? post.images[0] : "https://images.pexels.com/photos/2082087/pexels-photo-2082087.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+    latitude: parseFloat(post.latitude) || 28.6139,
+    longitude: parseFloat(post.longitude) || 77.2090,
+     title: post.title,
+ img: Array.isArray(post.images) && post.images.length > 0
+         ? post.images[0]
+         : "https://images.pexels.com/photos/2082087/pexels-photo-2082087.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",  
     bedroom: post.bedroom,
-    price: post.price
+    bathroom: post.bathroom,
+    price: post.price,
+    address: post.address
   }));
 
   return (
@@ -72,7 +78,8 @@ function ListPage() {
                 item={{
                   id: item._id,
                   title: item.title,
-                  img: item.images.length > 0 ? item.images[0] : "https://images.pexels.com/photos/2082087/pexels-photo-2082087.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                  img: item.images.length > 0 ? item.images[0]
+                       : "https://images.pexels.com/photos/2082087/pexels-photo-2082087.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
                   bedroom: item.bedroom,
                   bathroom: item.bathroom,
                   price: item.price,
